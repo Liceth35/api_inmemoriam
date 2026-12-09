@@ -786,3 +786,43 @@ Caused by: java.net.ConnectException: Connection refused
 2026-12-09 08:16:05.635 [http-nio-8082-exec-8] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
 2026-12-09 08:16:05.638 [http-nio-8082-exec-8] INFO  c.m.api.service.UsuarioService - Consulta de usuarios completada - 6 registros en página, 6 totales filtrados
 2026-12-09 08:16:05.638 [http-nio-8082-exec-8] INFO  c.m.api.controller.UsuarioController - Respuesta exitosa 200 OK en GET /api/usuarios
+2026-12-09 11:29:56.320 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3h28s645ms473µs).
+2026-12-09 15:02:54.834 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3h33m11s373ms303µs700ns).
+2026-12-09 15:04:39.197 [http-nio-8082-exec-3] INFO  c.m.api.controller.UsuarioController - Solicitud GET /api/usuarios - page=0, size=10, buscar='null', estado='null', rol='null'
+2026-12-09 15:04:39.203 [http-nio-8082-exec-3] INFO  c.m.api.service.UsuarioService - Iniciando consulta paginada de usuarios - page=0, size=10, buscar='null', estado='null', rol='null'
+2026-12-09 15:04:39.197 [http-nio-8082-exec-2] INFO  c.m.api.controller.UsuarioController - Solicitud GET /api/usuarios - page=0, size=1, buscar='null', estado='null', rol='null'
+2026-12-09 15:04:39.211 [http-nio-8082-exec-2] INFO  c.m.api.service.UsuarioService - Iniciando consulta paginada de usuarios - page=0, size=1, buscar='null', estado='null', rol='null'
+2026-12-09 15:04:39.203 [http-nio-8082-exec-3] DEBUG c.m.api.repository.UsuarioRepository - Consultando usuarios - page=0, size=10, offset=0, buscar='null', estado='null', rol='null'
+2026-12-09 15:04:39.213 [http-nio-8082-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-09 15:04:39.213 [http-nio-8082-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, username, password, nombres, apellidos, correo, rol, estado FROM usuarios WHERE 1=1 ORDER BY id ASC LIMIT ? OFFSET ?]
+2026-12-09 15:04:39.213 [http-nio-8082-exec-3] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-09 15:04:39.212 [http-nio-8082-exec-2] DEBUG c.m.api.repository.UsuarioRepository - Consultando usuarios - page=0, size=1, offset=0, buscar='null', estado='null', rol='null'
+2026-12-09 15:04:39.219 [http-nio-8082-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-09 15:04:39.222 [http-nio-8082-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, username, password, nombres, apellidos, correo, rol, estado FROM usuarios WHERE 1=1 ORDER BY id ASC LIMIT ? OFFSET ?]
+2026-12-09 15:04:39.222 [http-nio-8082-exec-2] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-09 15:04:39.231 [http-nio-8082-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-09 15:04:39.231 [http-nio-8082-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE 1=1]
+2026-12-09 15:04:39.231 [http-nio-8082-exec-3] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-09 15:04:39.242 [http-nio-8082-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM usuarios]
+2026-12-09 15:04:39.245 [http-nio-8082-exec-3] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-09 15:04:39.251 [http-nio-8082-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-09 15:04:39.251 [http-nio-8082-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-09 15:04:39.251 [http-nio-8082-exec-3] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-09 15:04:39.253 [http-nio-8082-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-09 15:04:39.254 [http-nio-8082-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE 1=1]
+2026-12-09 15:04:39.254 [http-nio-8082-exec-2] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-09 15:04:39.257 [http-nio-8082-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-09 15:04:39.258 [http-nio-8082-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM usuarios]
+2026-12-09 15:04:39.259 [http-nio-8082-exec-2] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-09 15:04:39.259 [http-nio-8082-exec-3] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-09 15:04:39.259 [http-nio-8082-exec-3] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-09 15:04:39.262 [http-nio-8082-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-09 15:04:39.263 [http-nio-8082-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-09 15:04:39.264 [http-nio-8082-exec-2] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-09 15:04:39.265 [http-nio-8082-exec-3] INFO  c.m.api.service.UsuarioService - Consulta de usuarios completada - 6 registros en página, 6 totales filtrados
+2026-12-09 15:04:39.267 [http-nio-8082-exec-3] INFO  c.m.api.controller.UsuarioController - Respuesta exitosa 200 OK en GET /api/usuarios
+2026-12-09 15:04:39.267 [http-nio-8082-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-09 15:04:39.268 [http-nio-8082-exec-2] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-09 15:04:39.269 [http-nio-8082-exec-2] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-09 15:04:39.272 [http-nio-8082-exec-2] INFO  c.m.api.service.UsuarioService - Consulta de usuarios completada - 1 registros en página, 6 totales filtrados
+2026-12-09 15:04:39.272 [http-nio-8082-exec-2] INFO  c.m.api.controller.UsuarioController - Respuesta exitosa 200 OK en GET /api/usuarios
