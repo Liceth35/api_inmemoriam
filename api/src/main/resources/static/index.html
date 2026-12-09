@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InMemoriam — Gestión de Usuarios y Registros</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+
+  <!-- ══ HEADER ══════════════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-icon" aria-hidden="true">✦</span>
+        <div>
+          <h1>InMemoriam</h1>
+          <p>Plataforma Administrativa · Gestión de Usuarios y Difuntos</p>
+        </div>
+      </div>
+
+      <nav class="module-nav" aria-label="Módulos del sistema">
+        <button type="button" class="nav-tab active" id="tabUsuarios" onclick="cambiarModulo('usuarios')">
+          <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Gestión de Usuarios</span>
+        </button>
+        <button type="button" class="nav-tab" id="tabDifuntos" onclick="cambiarModulo('difuntos')">
+          <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+          </svg>
+          <span>Registro de Difuntos</span>
+        </button>
+      </nav>
+
+      <div class="header-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-label" id="statusLabel">Conectando…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ TOAST GLOBAL ════════════════════════════════════════════════════ -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       MÓDULO 1: GESTIÓN DE USUARIOS (VISTA PRINCIPAL)
+       ══════════════════════════════════════════════════════════════════════ -->
+  <main class="main-container" id="moduloUsuarios">
+
+    <!-- ── Encabezado del módulo ──────────────────────────────────────── -->
+    <section class="module-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Módulo de Administración</span>
+        <h2 class="hero-title">Gestión de Usuarios</h2>
+        <p class="hero-subtitle">Administra titulares, funcionarios y super administradores con búsqueda, paginación y control de estado.</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-secondary" onclick="cargarUsuarios(usuariosPaginaActual)">
+          <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>Actualizar</span>
+        </button>
+        <button type="button" class="btn btn-gold" onclick="abrirModalCrearUsuario()">
+          <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Registrar Usuario</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Tarjetas de Resumen (KPIs) ─────────────────────────────────── -->
+    <section class="stats-grid" aria-label="Resumen de usuarios">
+      <article class="stat-card stat-total" onclick="filtrarPorTarjetaEstado('')" title="Ver todos los usuarios">
+        <div class="stat-icon-wrap stat-icon-gold" aria-hidden="true">
+          <svg class="stat-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Total Usuarios</span>
+          <strong class="stat-value" id="statTotalUsuarios">0</strong>
+          <span class="stat-meta">Registros en el sistema</span>
+        </div>
+      </article>
+
+      <article class="stat-card stat-active" onclick="filtrarPorTarjetaEstado('ACTIVO')" title="Filtrar usuarios activos">
+        <div class="stat-icon-wrap stat-icon-success" aria-hidden="true">
+          <svg class="stat-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Usuarios Activos</span>
+          <strong class="stat-value" id="statUsuariosActivos">0</strong>
+          <span class="stat-meta">Con acceso habilitado</span>
+        </div>
+      </article>
+
+      <article class="stat-card stat-inactive" onclick="filtrarPorTarjetaEstado('INACTIVO')" title="Filtrar usuarios inactivos">
+        <div class="stat-icon-wrap stat-icon-danger" aria-hidden="true">
+          <svg class="stat-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Usuarios Inactivos</span>
+          <strong class="stat-value" id="statUsuariosInactivos">0</strong>
+          <span class="stat-meta">Cuentas desactivadas</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ── Barra de búsqueda y filtros ────────────────────────────────── -->
+    <section class="card search-bar-card">
+      <div class="search-controls">
+        <div class="search-field-group search-main">
+          <label class="toolbar-label" for="usuarioBuscar">Buscar usuario</label>
+          <input
+            type="text"
+            id="usuarioBuscar"
+            class="input-field input-search-wide"
+            placeholder="Buscar por nombre, apellido, correo, username o ID…"
+          />
+        </div>
+
+        <div class="search-field-group search-filter">
+          <label class="toolbar-label" for="usuarioFiltroRol">Rol</label>
+          <select id="usuarioFiltroRol" class="select-field" onchange="buscarUsuarios()">
+            <option value="">Todos los roles</option>
+            <option value="Super Administrador">Super Administrador</option>
+            <option value="Funcionario">Funcionario</option>
+            <option value="Titular">Titular</option>
+          </select>
+        </div>
+
+        <div class="search-field-group search-filter">
+          <label class="toolbar-label" for="usuarioFiltroEstado">Estado</label>
+          <select id="usuarioFiltroEstado" class="select-field" onchange="buscarUsuarios()">
+            <option value="">Todos los estados</option>
+            <option value="ACTIVO">ACTIVO</option>
+            <option value="INACTIVO">INACTIVO</option>
+          </select>
+        </div>
+
+        <div class="search-actions-group">
+          <button type="button" class="btn btn-gold" onclick="buscarUsuarios()">
+            <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span>Buscar</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="limpiarFiltrosUsuarios()" title="Limpiar filtros">
+            <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            <span>Limpiar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Panel de detalle de usuario ────────────────────────────────── -->
+    <section id="usuarioDetailPanel" class="card detail-panel hidden">
+      <div class="detail-header">
+        <div class="detail-heading">
+          <span class="eyebrow detail-eyebrow">Ficha de Usuario</span>
+          <h2 class="section-title">Detalle del Usuario</h2>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-gold btn-sm" onclick="editarUsuarioDesdeDetalle()">
+            <svg class="icon-svg icon-sm" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            <span>Editar</span>
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnToggleEstadoDetalle" onclick="toggleEstadoDesdeDetalle()">
+            <svg class="icon-svg icon-sm" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+            </svg>
+            <span>Desactivar</span>
+          </button>
+          <button type="button" class="btn-close" onclick="cerrarDetalleUsuario()" title="Cerrar detalle" aria-label="Cerrar detalle">&#x2715;</button>
+        </div>
+      </div>
+      <div id="usuarioDetailContent"></div>
+    </section>
+
+    <!-- ── Tabla de Usuarios ──────────────────────────────────────────── -->
+    <section class="card table-card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Directorio de Usuarios</h2>
+          <p class="section-subtitle" id="usuariosFiltroResumen">Mostrando todos los usuarios registrados</p>
+        </div>
+        <div class="page-size-row">
+          <label for="usuariosPageSize">Registros por página:</label>
+          <select id="usuariosPageSize" class="select-field select-compact" onchange="cambiarTamanoUsuarios()">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Spinner -->
+      <div id="usuariosSpinner" class="spinner-wrap">
+        <div class="spinner"></div>
+        <p>Cargando usuarios…</p>
+      </div>
+
+      <!-- Tabla -->
+      <div class="table-wrap" id="usuariosTableWrap" style="display:none;">
+        <table class="data-table usuarios-table" id="usuariosTable">
+          <thead>
+            <tr>
+              <th class="col-id">ID</th>
+              <th class="col-username">Username</th>
+              <th class="col-nombres">Nombres</th>
+              <th class="col-apellidos">Apellidos</th>
+              <th class="col-correo">Correo Electrónico</th>
+              <th class="col-rol">Rol</th>
+              <th class="col-estado">Estado</th>
+              <th class="col-acciones">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="usuariosTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Estado vacío -->
+      <div id="usuariosEmptyState" class="empty-state hidden">
+        <div class="empty-icon">✦</div>
+        <p>No se encontraron usuarios con los criterios seleccionados.</p>
+      </div>
+
+      <!-- Paginación -->
+      <div class="pagination" id="usuariosPagination" style="display:none;">
+        <div class="pag-info">
+          <span id="usuariosPagInfo">Página 1 de 1 — 0 registros</span>
+        </div>
+        <div class="pag-controls">
+          <button type="button" class="btn-pag" id="uBtnPrimera"   onclick="irAPaginaUsuarios(0)"                      title="Primera">&#171;</button>
+          <button type="button" class="btn-pag" id="uBtnAnterior"  onclick="irAPaginaUsuarios(usuariosPaginaActual-1)" title="Anterior">&#8249;</button>
+          <div id="usuariosPaginasBotones" class="paginas-botones"></div>
+          <button type="button" class="btn-pag" id="uBtnSiguiente" onclick="irAPaginaUsuarios(usuariosPaginaActual+1)" title="Siguiente">&#8250;</button>
+          <button type="button" class="btn-pag" id="uBtnUltima"    onclick="irAPaginaUsuarios(usuariosTotalPaginas-1)" title="Última">&#187;</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       MÓDULO 2: REGISTRO DE DIFUNTOS (PRESERVADO Y ALINEADO)
+       ══════════════════════════════════════════════════════════════════════ -->
+  <main class="main-container hidden" id="moduloDifuntos">
+
+    <!-- ── Encabezado Difuntos ────────────────────────────────────────── -->
+    <section class="module-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Módulo Memorial</span>
+        <h2 class="hero-title">Registro de Difuntos</h2>
+        <p class="hero-subtitle">Consulta, registra, actualiza y administra el archivo memorial de InMemoriam.</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-secondary" onclick="cargarDifuntos()">
+          <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>Recargar</span>
+        </button>
+        <button type="button" class="btn btn-gold" onclick="abrirModalCrear()">
+          <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Nuevo Difunto</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Barra de herramientas Difuntos ─────────────────────────────── -->
+    <section class="toolbar card search-bar-card">
+      <div class="toolbar-group">
+        <label class="toolbar-label" for="searchId">Buscar por ID</label>
+        <div class="input-row">
+          <input type="number" id="searchId" class="input-field" placeholder="Ej. 3" min="1" />
+          <button type="button" class="btn btn-gold" onclick="buscarPorId()">
+            <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span>Buscar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <div class="toolbar-group">
+        <label class="toolbar-label" for="deleteId">Eliminar registro por ID</label>
+        <div class="input-row">
+          <input type="number" id="deleteId" class="input-field" placeholder="Ej. 3" min="1" />
+          <button type="button" class="btn btn-danger" onclick="confirmarEliminacion()">
+            <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6"/>
+              <path d="M14 11v6"/>
+            </svg>
+            <span>Eliminar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Panel de detalle Difunto ───────────────────────────────────── -->
+    <section id="detailPanel" class="card detail-panel hidden">
+      <div class="detail-header">
+        <div class="detail-heading">
+          <span class="eyebrow detail-eyebrow">Registro Memorial</span>
+          <h2 class="section-title">Detalle del Difunto</h2>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-gold btn-sm" id="btnEditarDetalle" onclick="editarDesdeDetalle()">
+            <span>&#9998;</span> Editar
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnEliminarDetalle" onclick="eliminarDesdeDetalle()">
+            <span>&#128465;</span> Eliminar
+          </button>
+          <button type="button" class="btn-close" onclick="cerrarDetalle()" title="Cerrar">&#x2715;</button>
+        </div>
+      </div>
+      <div id="detailContent"></div>
+    </section>
+
+    <!-- ── Tabla de Difuntos ──────────────────────────────────────────── -->
+    <section class="card table-card">
+      <div class="section-header">
+        <h2 class="section-title">Listado de Difuntos</h2>
+        <div class="page-size-row">
+          <label for="pageSize">Registros por página:</label>
+          <select id="pageSize" class="select-field select-compact" onchange="cambiarTamano()">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="spinner" class="spinner-wrap">
+        <div class="spinner"></div>
+        <p>Cargando registros…</p>
+      </div>
+
+      <div class="table-wrap" id="tableWrap" style="display:none;">
+        <table class="data-table" id="difuntosTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Fecha Nacimiento</th>
+              <th>Fecha Muerte</th>
+              <th>Lugar Nacimiento</th>
+              <th>Lugar Muerte</th>
+              <th>Causa Muerte</th>
+              <th>Epitafio</th>
+              <th>Activo</th>
+              <th class="col-acciones">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">✦</div>
+        <p>No se encontraron registros.</p>
+      </div>
+
+      <div class="pagination" id="pagination" style="display:none;">
+        <div class="pag-info">
+          <span id="pagInfo">Página 1 de 1 — 0 registros</span>
+        </div>
+        <div class="pag-controls">
+          <button type="button" class="btn-pag" id="btnPrimera"   onclick="irAPagina(0)"              title="Primera">&#171;</button>
+          <button type="button" class="btn-pag" id="btnAnterior"  onclick="irAPagina(paginaActual-1)" title="Anterior">&#8249;</button>
+          <div id="paginasBotones" class="paginas-botones"></div>
+          <button type="button" class="btn-pag" id="btnSiguiente" onclick="irAPagina(paginaActual+1)" title="Siguiente">&#8250;</button>
+          <button type="button" class="btn-pag" id="btnUltima"    onclick="irAPagina(totalPaginas-1)" title="Última">&#187;</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ MODAL REGISTRAR / EDITAR USUARIO ══════════════════════════════════ -->
+  <div id="usuarioFormModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="usuarioModalTitle">
+    <div class="modal-box modal-form-box">
+      <div class="modal-header-row">
+        <div class="modal-heading">
+          <span class="modal-eyebrow">InMemoriam · Usuarios</span>
+          <h3 class="modal-title" id="usuarioModalTitle">Registrar Usuario</h3>
+        </div>
+        <button type="button" class="btn-close" onclick="cerrarModalUsuario()" title="Cerrar" aria-label="Cerrar">&#x2715;</button>
+      </div>
+
+      <form id="usuarioForm" class="modal-form" onsubmit="guardarUsuario(event)">
+        <input type="hidden" id="uFormId" value="" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="uFormUsername">Nombre de Usuario <span class="required">*</span></label>
+            <input type="text" id="uFormUsername" class="input-form" placeholder="Ej. laura.gomez" minlength="3" maxlength="60" required />
+          </div>
+
+          <div class="form-group">
+            <label for="uFormPassword">
+              Contraseña <span class="required" id="uPasswordReqMark">*</span>
+            </label>
+            <div class="password-input-wrap">
+              <input type="password" id="uFormPassword" class="input-form" placeholder="Mínimo 4 caracteres" minlength="4" maxlength="255" required />
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility()" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña" id="btnTogglePass">
+                <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <small class="form-hint hidden" id="uPasswordHint">Déjalo vacío para mantener la contraseña actual.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="uFormNombres">Nombres <span class="required">*</span></label>
+            <input type="text" id="uFormNombres" class="input-form" placeholder="Ej. Laura Camila" maxlength="120" required />
+          </div>
+
+          <div class="form-group">
+            <label for="uFormApellidos">Apellidos <span class="required">*</span></label>
+            <input type="text" id="uFormApellidos" class="input-form" placeholder="Ej. Gómez Herrera" maxlength="120" required />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="uFormCorreo">Correo Electrónico <span class="required">*</span></label>
+            <input type="email" id="uFormCorreo" class="input-form" placeholder="usuario@inmemoriam.com" maxlength="150" required />
+          </div>
+
+          <div class="form-group">
+            <label for="uFormRol">Rol del Usuario <span class="required">*</span></label>
+            <select id="uFormRol" class="input-form" required>
+              <option value="Titular">Titular</option>
+              <option value="Funcionario">Funcionario</option>
+              <option value="Super Administrador">Super Administrador</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="uFormEstado">Estado</label>
+            <select id="uFormEstado" class="input-form">
+              <option value="ACTIVO" selected>ACTIVO</option>
+              <option value="INACTIVO">INACTIVO</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-form-actions">
+          <button type="button" class="btn btn-secondary" onclick="cerrarModalUsuario()">Cancelar</button>
+          <button type="submit" class="btn btn-gold" id="btnGuardarUsuario">
+            <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>Guardar Usuario</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══ MODAL CONFIRMACIÓN USUARIO (DESACTIVAR / ELIMINAR) ════════════════ -->
+  <div id="usuarioConfirmOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="uConfirmTitle">
+    <div class="modal-box">
+      <div class="modal-icon modal-icon-gold" id="uConfirmIcon">&#9888;</div>
+      <h3 class="modal-title" id="uConfirmTitle">Confirmar acción</h3>
+      <p class="modal-body" id="uConfirmBody">¿Está seguro de continuar?</p>
+      <div class="modal-actions modal-actions-center">
+        <button type="button" class="btn btn-secondary" onclick="cerrarConfirmUsuario()">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="uConfirmBtn" onclick="ejecutarEliminarODesactivarUsuario()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL FORMULARIO DIFUNTO (CREAR / EDITAR) ═════════════════════════ -->
+  <div id="formModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal-box modal-form-box">
+      <div class="modal-header-row">
+        <div class="modal-heading">
+          <span class="modal-eyebrow">InMemoriam · Difuntos</span>
+          <h3 class="modal-title" id="formModalTitle">Registrar Difunto</h3>
+        </div>
+        <button type="button" class="btn-close" onclick="cerrarModalForm()" title="Cerrar" aria-label="Cerrar">&#x2715;</button>
+      </div>
+      <form id="difuntoForm" class="modal-form" onsubmit="guardarDifunto(event)">
+        <input type="hidden" id="formDifuntoId" value="" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="formNombre">Nombre <span class="required">*</span></label>
+            <input type="text" id="formNombre" class="input-form" placeholder="Ej. Gabriel" required />
+          </div>
+
+          <div class="form-group">
+            <label for="formApellido">Apellido <span class="required">*</span></label>
+            <input type="text" id="formApellido" class="input-form" placeholder="Ej. García Márquez" required />
+          </div>
+
+          <div class="form-group">
+            <label for="formFechaNacimiento">Fecha de Nacimiento</label>
+            <input type="date" id="formFechaNacimiento" class="input-form" />
+          </div>
+
+          <div class="form-group">
+            <label for="formFechaMuerte">Fecha de Fallecimiento <span class="required">*</span></label>
+            <input type="date" id="formFechaMuerte" class="input-form" required />
+          </div>
+
+          <div class="form-group">
+            <label for="formLugarNacimiento">Lugar de Nacimiento</label>
+            <input type="text" id="formLugarNacimiento" class="input-form" placeholder="Ciudad, País" />
+          </div>
+
+          <div class="form-group">
+            <label for="formLugarMuerte">Lugar de Fallecimiento</label>
+            <input type="text" id="formLugarMuerte" class="input-form" placeholder="Ciudad, País" />
+          </div>
+
+          <div class="form-group">
+            <label for="formCausaMuerte">Causa de Muerte</label>
+            <input type="text" id="formCausaMuerte" class="input-form" placeholder="Ej. Causa natural" />
+          </div>
+
+          <div class="form-group">
+            <label for="formActivo">Estado</label>
+            <select id="formActivo" class="input-form">
+              <option value="true" selected>Activo</option>
+              <option value="false">Inactivo</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="formEpitafio">Epitafio o Mensaje</label>
+            <textarea id="formEpitafio" class="input-form textarea-form" rows="3" placeholder="Mensaje recordatorio..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-form-actions">
+          <button type="button" class="btn btn-secondary" onclick="cerrarModalForm()">Cancelar</button>
+          <button type="submit" class="btn btn-gold" id="btnGuardar">
+            <span>&#10004;</span> Guardar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══ MODAL CONFIRMACIÓN ELIMINACIÓN DIFUNTO ════════════════════════════ -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-icon">&#9888;</div>
+      <h3 class="modal-title">Confirmar eliminación</h3>
+      <p class="modal-body" id="modalBody">¿Está seguro de que desea eliminar este registro?<br/>Esta acción no se puede deshacer.</p>
+      <div class="modal-actions modal-actions-center">
+        <button type="button" class="btn btn-secondary" onclick="cerrarModal()">Cancelar</button>
+        <button type="button" class="btn btn-danger"    onclick="ejecutarEliminacion()">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <span>InMemoriam &copy; 2026 &nbsp;·&nbsp; API REST: <code id="footerApiUrl">http://localhost:8082/api/usuarios</code></span>
+  </footer>
+
+  <script src="app.js?v=3"></script>
+  <script src="usuarios.js?v=3"></script>
+</body>
+</html>

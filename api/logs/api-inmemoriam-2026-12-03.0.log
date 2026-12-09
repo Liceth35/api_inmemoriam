@@ -1,0 +1,169 @@
+2026-12-03 17:49:27.277 [main] INFO  c.m.api.ApiApplicationTests - Starting ApiApplicationTests using Java 27.0.1.1 with PID 8808 (started by Jefferson Duvan in C:\Users\Jefferson Duvan\Downloads\api\api)
+2026-12-03 17:49:27.294 [main] DEBUG c.m.api.ApiApplicationTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-03 17:49:27.296 [main] INFO  c.m.api.ApiApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-03 17:49:28.760 [main] INFO  c.m.api.ApiApplicationTests - Starting ApiApplicationTests using Java 27.0.1.1 with PID 6784 (started by Jefferson Duvan in C:\Users\Jefferson Duvan\Downloads\api\api)
+2026-12-03 17:49:28.779 [main] DEBUG c.m.api.ApiApplicationTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-03 17:49:28.784 [main] INFO  c.m.api.ApiApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-03 17:49:35.854 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-12-03 17:49:37.405 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-12-03 17:49:39.709 [main] INFO  c.m.api.ApiApplicationTests - Started ApiApplicationTests in 14.605 seconds (process running for 20.675)
+2026-12-03 17:49:40.373 [main] INFO  c.m.api.ApiApplicationTests - Started ApiApplicationTests in 14.053 seconds (process running for 19.433)
+2026-12-03 17:49:48.323 [main] INFO  c.m.api.ApiApplicationTests - Starting ApiApplicationTests using Java 27.0.1.1 with PID 16472 (started by Jefferson Duvan in C:\Users\Jefferson Duvan\Downloads\api\api)
+2026-12-03 17:49:48.327 [main] DEBUG c.m.api.ApiApplicationTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-03 17:49:48.330 [main] INFO  c.m.api.ApiApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-03 17:49:52.620 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-12-03 17:49:54.160 [main] INFO  c.m.api.ApiApplicationTests - Started ApiApplicationTests in 11.028 seconds (process running for 22.041)
+2026-12-03 17:50:02.009 [main] INFO  c.m.api.ApiApplicationTests - Starting ApiApplicationTests using Java 27.0.1.1 with PID 12388 (started by Jefferson Duvan in C:\Users\Jefferson Duvan\Downloads\api\api)
+2026-12-03 17:50:02.013 [main] DEBUG c.m.api.ApiApplicationTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-03 17:50:02.015 [main] INFO  c.m.api.ApiApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-03 17:50:06.064 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-12-03 17:50:07.216 [main] INFO  c.m.api.ApiApplicationTests - Started ApiApplicationTests in 6.507 seconds (process running for 11.217)
+2026-12-03 21:56:20.122 [main] INFO  c.m.api.ApiApplication - Starting ApiApplication using Java 27.0.1.1 with PID 22244 (C:\Users\Jefferson Duvan\Downloads\api\api\target\classes started by Jefferson Duvan in C:\Users\Jefferson Duvan\Downloads\api\api)
+2026-12-03 21:56:20.131 [main] DEBUG c.m.api.ApiApplication - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-03 21:56:20.133 [main] INFO  c.m.api.ApiApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-03 21:56:23.221 [main] INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-12-03 21:56:23.269 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+2026-12-03 21:56:23.276 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-03 21:56:23.276 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03 21:56:23.451 [main] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 3190 ms
+2026-12-03 21:56:24.113 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-12-03 21:56:24.785 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+2026-12-03 21:56:24.828 [main] INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+2026-12-03 21:56:24.844 [main] INFO  c.m.api.ApiApplication - Started ApiApplication in 6.877 seconds (process running for 8.462)
+2026-12-03 21:56:49.769 [http-nio-8082-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03 21:56:49.769 [http-nio-8082-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-03 21:56:49.769 [http-nio-8082-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-12-03 21:56:50.274 [http-nio-8082-exec-5] INFO  c.m.api.controller.UsuarioController - Solicitud GET /api/usuarios - page=0, size=1, buscar='null', estado='null', rol='null'
+2026-12-03 21:56:50.274 [http-nio-8082-exec-6] INFO  c.m.api.controller.UsuarioController - Solicitud GET /api/usuarios - page=0, size=10, buscar='null', estado='null', rol='null'
+2026-12-03 21:56:50.274 [http-nio-8082-exec-6] INFO  c.m.api.service.UsuarioService - Iniciando consulta paginada de usuarios - page=0, size=10, buscar='null', estado='null', rol='null'
+2026-12-03 21:56:50.274 [http-nio-8082-exec-5] INFO  c.m.api.service.UsuarioService - Iniciando consulta paginada de usuarios - page=0, size=1, buscar='null', estado='null', rol='null'
+2026-12-03 21:56:50.281 [http-nio-8082-exec-6] DEBUG c.m.api.repository.UsuarioRepository - Consultando usuarios - page=0, size=10, offset=0, buscar='null', estado='null', rol='null'
+2026-12-03 21:56:50.281 [http-nio-8082-exec-5] DEBUG c.m.api.repository.UsuarioRepository - Consultando usuarios - page=0, size=1, offset=0, buscar='null', estado='null', rol='null'
+2026-12-03 21:56:50.296 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:56:50.296 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:56:50.296 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, username, password, nombres, apellidos, correo, rol, estado FROM usuarios WHERE 1=1 ORDER BY id ASC LIMIT ? OFFSET ?]
+2026-12-03 21:56:50.296 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, username, password, nombres, apellidos, correo, rol, estado FROM usuarios WHERE 1=1 ORDER BY id ASC LIMIT ? OFFSET ?]
+2026-12-03 21:56:50.306 [http-nio-8082-exec-6] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:56:50.306 [http-nio-8082-exec-5] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:56:51.206 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:56:51.206 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:56:51.206 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE 1=1]
+2026-12-03 21:56:51.206 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE 1=1]
+2026-12-03 21:56:51.206 [http-nio-8082-exec-6] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:56:51.206 [http-nio-8082-exec-5] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:56:51.218 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM usuarios]
+2026-12-03 21:56:51.218 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM usuarios]
+2026-12-03 21:56:51.218 [http-nio-8082-exec-5] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:56:51.218 [http-nio-8082-exec-6] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:56:51.222 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:56:51.222 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:56:51.222 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-03 21:56:51.222 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-03 21:56:51.222 [http-nio-8082-exec-6] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:56:51.222 [http-nio-8082-exec-5] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:56:51.234 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:56:51.234 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:56:51.234 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-03 21:56:51.234 [http-nio-8082-exec-5] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:56:51.234 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-03 21:56:51.234 [http-nio-8082-exec-6] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:56:51.237 [http-nio-8082-exec-6] INFO  c.m.api.service.UsuarioService - Consulta de usuarios completada - 6 registros en página, 6 totales filtrados
+2026-12-03 21:56:51.237 [http-nio-8082-exec-5] INFO  c.m.api.service.UsuarioService - Consulta de usuarios completada - 1 registros en página, 6 totales filtrados
+2026-12-03 21:56:51.238 [http-nio-8082-exec-6] INFO  c.m.api.controller.UsuarioController - Respuesta exitosa 200 OK en GET /api/usuarios
+2026-12-03 21:56:51.238 [http-nio-8082-exec-5] INFO  c.m.api.controller.UsuarioController - Respuesta exitosa 200 OK en GET /api/usuarios
+2026-12-03 21:57:22.470 [http-nio-8082-exec-8] INFO  c.m.api.controller.DifuntoController - Solicitud GET /api/difuntos - page=0, size=10
+2026-12-03 21:57:22.472 [http-nio-8082-exec-8] INFO  c.m.api.service.DifuntoService - Iniciando consulta paginada de difuntos - página: 0, tamaño: 10
+2026-12-03 21:57:22.472 [http-nio-8082-exec-8] DEBUG c.m.api.repository.DifuntoRepository - Consultando difuntos - página: 0, tamaño: 10, offset: 0
+2026-12-03 21:57:22.472 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:57:22.472 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM difuntos ORDER BY id LIMIT ? OFFSET ?]
+2026-12-03 21:57:22.472 [http-nio-8082-exec-8] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:57:22.495 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM difuntos]
+2026-12-03 21:57:22.495 [http-nio-8082-exec-8] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:57:22.497 [http-nio-8082-exec-8] INFO  c.m.api.service.DifuntoService - Consulta completada - 6 difuntos encontrados, 1 páginas en total
+2026-12-03 21:57:22.497 [http-nio-8082-exec-8] INFO  c.m.api.controller.DifuntoController - Respuesta exitosa GET /api/difuntos
+2026-12-03 21:57:26.899 [http-nio-8082-exec-9] INFO  c.m.api.controller.DifuntoController - Solicitud GET /api/difuntos/1
+2026-12-03 21:57:26.899 [http-nio-8082-exec-9] INFO  c.m.api.service.DifuntoService - Consultando difunto con id: 1
+2026-12-03 21:57:26.899 [http-nio-8082-exec-9] DEBUG c.m.api.repository.DifuntoRepository - Buscando difunto con id: 1
+2026-12-03 21:57:26.899 [http-nio-8082-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:57:26.899 [http-nio-8082-exec-9] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM difuntos WHERE id = ?]
+2026-12-03 21:57:26.899 [http-nio-8082-exec-9] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:57:26.949 [http-nio-8082-exec-9] INFO  c.m.api.service.DifuntoService - Difunto encontrado: Gabriel García Márquez
+2026-12-03 21:57:26.949 [http-nio-8082-exec-9] INFO  c.m.api.controller.DifuntoController - Respuesta exitosa GET /api/difuntos/1
+2026-12-03 21:57:34.062 [http-nio-8082-exec-10] INFO  c.m.api.controller.DifuntoController - Solicitud PUT /api/difuntos/1
+2026-12-03 21:57:34.062 [http-nio-8082-exec-10] INFO  c.m.api.service.DifuntoService - Iniciando actualización del difunto con id: 1
+2026-12-03 21:57:34.062 [http-nio-8082-exec-10] DEBUG c.m.api.repository.DifuntoRepository - Buscando difunto con id: 1
+2026-12-03 21:57:34.062 [http-nio-8082-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:57:34.062 [http-nio-8082-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM difuntos WHERE id = ?]
+2026-12-03 21:57:34.062 [http-nio-8082-exec-10] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:57:34.075 [http-nio-8082-exec-10] DEBUG c.m.api.repository.DifuntoRepository - Actualizando difunto con id: 1
+2026-12-03 21:57:34.075 [http-nio-8082-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL update
+2026-12-03 21:57:34.075 [http-nio-8082-exec-10] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE difuntos SET nombre = ?, apellido = ?, fecha_nacimiento = ?, fecha_muerte = ?, lugar_nacimiento = ?, lugar_muerte = ?, causa_muerte = ?, epitafio = ?, activo = ? WHERE id = ?]
+2026-12-03 21:57:34.075 [http-nio-8082-exec-10] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:57:34.100 [http-nio-8082-exec-10] INFO  c.m.api.service.DifuntoService - Difunto con id: 1 actualizado correctamente
+2026-12-03 21:57:34.100 [http-nio-8082-exec-10] INFO  c.m.api.controller.DifuntoController - Difunto con id 1 actualizado correctamente
+2026-12-03 21:57:34.116 [http-nio-8082-exec-1] INFO  c.m.api.controller.DifuntoController - Solicitud GET /api/difuntos - page=0, size=10
+2026-12-03 21:57:34.116 [http-nio-8082-exec-1] INFO  c.m.api.service.DifuntoService - Iniciando consulta paginada de difuntos - página: 0, tamaño: 10
+2026-12-03 21:57:34.116 [http-nio-8082-exec-1] DEBUG c.m.api.repository.DifuntoRepository - Consultando difuntos - página: 0, tamaño: 10, offset: 0
+2026-12-03 21:57:34.116 [http-nio-8082-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 21:57:34.117 [http-nio-8082-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM difuntos ORDER BY id LIMIT ? OFFSET ?]
+2026-12-03 21:57:34.117 [http-nio-8082-exec-1] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:57:34.124 [http-nio-8082-exec-1] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM difuntos]
+2026-12-03 21:57:34.124 [http-nio-8082-exec-1] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 21:57:34.124 [http-nio-8082-exec-1] INFO  c.m.api.service.DifuntoService - Consulta completada - 6 difuntos encontrados, 1 páginas en total
+2026-12-03 21:57:34.124 [http-nio-8082-exec-1] INFO  c.m.api.controller.DifuntoController - Respuesta exitosa GET /api/difuntos
+2026-12-03 22:22:52.375 [http-nio-8082-exec-7] INFO  c.m.api.controller.UsuarioController - Solicitud GET /api/usuarios - page=0, size=10, buscar='null', estado='null', rol='null'
+2026-12-03 22:22:52.382 [http-nio-8082-exec-7] INFO  c.m.api.service.UsuarioService - Iniciando consulta paginada de usuarios - page=0, size=10, buscar='null', estado='null', rol='null'
+2026-12-03 22:22:52.382 [http-nio-8082-exec-7] DEBUG c.m.api.repository.UsuarioRepository - Consultando usuarios - page=0, size=10, offset=0, buscar='null', estado='null', rol='null'
+2026-12-03 22:22:52.384 [http-nio-8082-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 22:22:52.384 [http-nio-8082-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, username, password, nombres, apellidos, correo, rol, estado FROM usuarios WHERE 1=1 ORDER BY id ASC LIMIT ? OFFSET ?]
+2026-12-03 22:22:52.384 [http-nio-8082-exec-7] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:22:52.390 [http-nio-8082-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 22:22:52.391 [http-nio-8082-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE 1=1]
+2026-12-03 22:22:52.391 [http-nio-8082-exec-7] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:22:52.398 [http-nio-8082-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM usuarios]
+2026-12-03 22:22:52.399 [http-nio-8082-exec-7] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:22:52.403 [http-nio-8082-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 22:22:52.403 [http-nio-8082-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-03 22:22:52.405 [http-nio-8082-exec-7] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:22:52.407 [http-nio-8082-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 22:22:52.409 [http-nio-8082-exec-7] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-03 22:22:52.409 [http-nio-8082-exec-7] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:22:52.416 [http-nio-8082-exec-7] INFO  c.m.api.service.UsuarioService - Consulta de usuarios completada - 6 registros en página, 6 totales filtrados
+2026-12-03 22:22:52.416 [http-nio-8082-exec-7] INFO  c.m.api.controller.UsuarioController - Respuesta exitosa 200 OK en GET /api/usuarios
+2026-12-03 22:22:53.278 [http-nio-8082-exec-6] INFO  c.m.api.controller.DifuntoController - Solicitud GET /api/difuntos - page=0, size=10
+2026-12-03 22:22:53.279 [http-nio-8082-exec-6] INFO  c.m.api.service.DifuntoService - Iniciando consulta paginada de difuntos - página: 0, tamaño: 10
+2026-12-03 22:22:53.280 [http-nio-8082-exec-6] DEBUG c.m.api.repository.DifuntoRepository - Consultando difuntos - página: 0, tamaño: 10, offset: 0
+2026-12-03 22:22:53.280 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 22:22:53.280 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM difuntos ORDER BY id LIMIT ? OFFSET ?]
+2026-12-03 22:22:53.280 [http-nio-8082-exec-6] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:22:53.288 [http-nio-8082-exec-6] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM difuntos]
+2026-12-03 22:22:53.288 [http-nio-8082-exec-6] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:22:53.293 [http-nio-8082-exec-6] INFO  c.m.api.service.DifuntoService - Consulta completada - 6 difuntos encontrados, 1 páginas en total
+2026-12-03 22:22:53.294 [http-nio-8082-exec-6] INFO  c.m.api.controller.DifuntoController - Respuesta exitosa GET /api/difuntos
+2026-12-03 22:22:57.673 [http-nio-8082-exec-5] INFO  c.m.api.controller.DifuntoController - Solicitud GET /api/difuntos/3
+2026-12-03 22:22:57.673 [http-nio-8082-exec-5] INFO  c.m.api.service.DifuntoService - Consultando difunto con id: 3
+2026-12-03 22:22:57.673 [http-nio-8082-exec-5] DEBUG c.m.api.repository.DifuntoRepository - Buscando difunto con id: 3
+2026-12-03 22:22:57.673 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 22:22:57.673 [http-nio-8082-exec-5] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM difuntos WHERE id = ?]
+2026-12-03 22:22:57.673 [http-nio-8082-exec-5] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:22:57.678 [http-nio-8082-exec-5] INFO  c.m.api.service.DifuntoService - Difunto encontrado: María Concepción Lara
+2026-12-03 22:22:57.678 [http-nio-8082-exec-5] INFO  c.m.api.controller.DifuntoController - Respuesta exitosa GET /api/difuntos/3
+2026-12-03 22:23:03.891 [http-nio-8082-exec-8] INFO  c.m.api.controller.UsuarioController - Solicitud GET /api/usuarios - page=0, size=10, buscar='null', estado='null', rol='null'
+2026-12-03 22:23:03.894 [http-nio-8082-exec-8] INFO  c.m.api.service.UsuarioService - Iniciando consulta paginada de usuarios - page=0, size=10, buscar='null', estado='null', rol='null'
+2026-12-03 22:23:03.894 [http-nio-8082-exec-8] DEBUG c.m.api.repository.UsuarioRepository - Consultando usuarios - page=0, size=10, offset=0, buscar='null', estado='null', rol='null'
+2026-12-03 22:23:03.894 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 22:23:03.894 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, username, password, nombres, apellidos, correo, rol, estado FROM usuarios WHERE 1=1 ORDER BY id ASC LIMIT ? OFFSET ?]
+2026-12-03 22:23:03.896 [http-nio-8082-exec-8] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:23:03.899 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 22:23:03.899 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE 1=1]
+2026-12-03 22:23:03.899 [http-nio-8082-exec-8] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:23:03.899 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM usuarios]
+2026-12-03 22:23:03.899 [http-nio-8082-exec-8] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:23:03.899 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 22:23:03.899 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-03 22:23:03.899 [http-nio-8082-exec-8] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:23:03.910 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL query
+2026-12-03 22:23:03.910 [http-nio-8082-exec-8] DEBUG o.s.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM usuarios WHERE UPPER(estado) = ?]
+2026-12-03 22:23:03.910 [http-nio-8082-exec-8] DEBUG o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2026-12-03 22:23:03.914 [http-nio-8082-exec-8] INFO  c.m.api.service.UsuarioService - Consulta de usuarios completada - 6 registros en página, 6 totales filtrados
+2026-12-03 22:23:03.914 [http-nio-8082-exec-8] INFO  c.m.api.controller.UsuarioController - Respuesta exitosa 200 OK en GET /api/usuarios
